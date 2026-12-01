@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бай Хуй Гея Дограма ООД - Бургас | "Ако духа, значи диша, батка!"</title>
+    <!-- Зареждане на Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Зареждане на забавни шрифтове с кирилица -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Montserrat:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+    <!-- Икони FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Потребителски стилове за бургаско-майсторска естетика */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f1ea;
+            background-image: radial-gradient(#d1c7b7 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+        }
+
+        .font-russo {
+            font-family: 'Russo One', sans-serif;
+        }
+
+        .font-comic {
+            font-family: 'Comic Neue', cursive;
+        }
+
+        /* Строителна предупредителна лента */
+        .promo-banner {
+            background: repeating-linear-gradient(
+                45deg,
+                #eab308,
+                #eab308 15px,
+                #18181b 15px,
+                #18181b 30px
+            );
+        }
+
+        .badge-pulse {
+            animation: pulse-scale 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.08) rotate(3deg); }
+        }
+
+        /* Стил за бутоните с майсторски вид */
+        .master-btn {
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 0 #18181b;
+        }
+        .master-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #18181b;
+        }
+
+        /* Пълноекранен Space Invaders изглед */
+        #arcadeScreen {
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+        }
+
+        canvas {
+            touch-action: none;
+            user-select: none;
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- ===================================================================== -->
+    <!-- ОСНОВЕН УЕБ САЙТ (СКРИВА СЕ ПРИ СТАРТИРАНЕ НА ИГРАТА) -->
+    <!-- ===================================================================== -->
+    <div id="mainWebsite">
+        <!-- Горна предупредителна лента -->
+        <div class="promo-banner py-2 px-4 text-center shadow-md relative z-20">
+            <span class="bg-red-600 text-white font-russo px-4 py-1 rounded-full text-xs sm:text-sm md:text-base tracking-wider uppercase border-2 border-yellow-300 shadow-lg inline-block">
+                ⚠️ БУРГАС ПРОМОЦИЯ: При поръчка в „Меден рудник“ или „Славейков“ – безплатно гонене на гларуси! ⚠️
+            </span>
+        </div>
+
+        <!-- Хедър / Навигация -->
+        <header class="bg-zinc-900 text-white shadow-xl border-b-8 border-yellow-400 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-yellow-400 text-zinc-950 p-3 rounded-2xl shadow-inner transform -rotate-3 border-2 border-white">
+                        <i class="fa-solid fa-window-maximize text-3xl sm:text-4xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-russo text-xl sm:text-3xl md:text-4xl tracking-tight text-yellow-400 drop-shadow-md">
+                            БАЙ ХУЙ ГЕЯ ДОГРАМА ООД
+                        </h1>
+                        <p class="text-xs sm:text-sm text-gray-300 italic font-semibold">
+                            гр. Бургас • „Чуек, ако духа бургаският бриз, значи дограмата диша!“
+                        </p>
+                    </div>
+                </div>
+
+                <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 text-sm sm:text-base font-bold">
+                    <a href="#ekip" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-300 px-4 py-2 rounded-xl border border-yellow-500/40 transition">Екипът (3-мата)</a>
+                    <a href="#oferti" class="bg-yellow-400 hover:bg-yellow-300 text-zinc-950 px-4 py-2 rounded-xl border border-white transition">Оферти & Игра</a>
+                    <a href="#kalkulator" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-300 px-4 py-2 rounded-xl border border-yellow-500/40 transition">Калкулатор</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Главен Банер (Hero Section) -->
+        <section class="max-w-7xl mx-auto px-4 py-10 sm:py-14">
+            <div class="bg-white rounded-3xl shadow-2xl border-4 border-zinc-900 p-6 sm:p-12 relative overflow-hidden">
+                <!-- Стикер Гаранция -->
+                <div class="badge-pulse absolute top-4 right-4 sm:top-8 sm:right-8 bg-red-600 text-yellow-300 font-russo text-center p-3 sm:p-5 rounded-full border-4 border-dashed border-yellow-300 shadow-xl z-10 max-w-[145px] sm:max-w-[190px]">
+                    <div class="text-xs uppercase">Бургаска Гаранция</div>
+                    <div class="text-xs sm:text-base leading-tight mt-1">ДОКАТО ЗАВИЕМ ЗАД БЛОКА!</div>
+                </div>
+
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-yellow-400 text-zinc-950 font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm mb-4 border-2 border-zinc-900">
+                        ⚓ №1 В БУРГАС ОТ „МОРСКАТА“ ДО „МЕДЕН РУДНИК“
+                    </span>
+                    <h2 class="font-russo text-3xl sm:text-5xl md:text-6xl text-zinc-950 leading-tight mb-6">
+                        Спираме бургаския вятър... <span class="text-red-600 underline decoration-wavy">ако има пяна!</span>
+                    </h2>
+                    <p class="text-base sm:text-xl text-gray-700 mb-8 leading-relaxed">
+                        Батка, омръзна ли ти гларусите да ти чукат на стъклото в 5 сутринта? Искаш ли прозорец, нивелиран с крив мастар, който свири химна на Бургас при североизточен вятър? 
+                        <strong>Бай Хуй Гея Дограма ООД</strong> (Драго, Хасан и Васил) сме на линия! Избери пакет отдолу и влез директно в нашата аркадна битка за монтаж!
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <a href="#oferti" class="master-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-russo text-lg sm:text-xl px-8 py-4 rounded-2xl border-2 border-zinc-900 inline-flex items-center gap-3">
+                            <i class="fa-solid fa-gamepad"></i> Избери Дограма и Влез в Играта!
+                        </a>
+                        <div class="text-sm text-gray-600 font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-beer-mug-empty text-amber-500 text-xl"></i> Работим в цял Бургас (без нанагорнище)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Екипът от трима майстори -->
+        <section id="ekip" class="max-w-7xl mx-auto px-4 py-8">
+            <div class="text-center mb-10">
+                <span class="bg-zinc-900 text-yellow-400 font-russo px-4 py-1 rounded-full text-xs uppercase tracking-widest">Бригада „Златни Ръце“ - Бургас</span>
+                <h2 class="font-russo text-3xl sm:text-5xl text-zinc-950 mt-2">
+                    ЕКИПЪТ ЗАД ВСЕКИ КРИВ ПРОЗОРЕЦ
+                </h2>
+                <p class="text-gray-700 font-medium mt-2">Трима титани на бургаското строителство, готови да превърнат терасата ти в приключение.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 1. Драго -->
+                <div class="bg-zinc-900 text-white rounded-3xl border-4 border-yellow-400 p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-2xl bg-yellow-400 text-zinc-950 flex items-center justify-center font-russo text-3xl border-2 border-white shadow">
+                                🔫
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-yellow-400 uppercase">Майстор #1</span>
+                                <h3 class="font-russo text-2xl text-white">ДРАГО</h3>
+                                <p class="text-xs text-gray-400">Главен технолог по „на око“</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Майстор на монтажната пяна. Драго не вярва в ролетки, лазери и чертежи – мери дупката с цигара и пръст. Според него няма крива стена, има само недостатъчно изпръскани флакони пяна.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-800 rounded-xl p-3 text-xs text-yellow-300 font-comic border border-yellow-500/30">
+                        💬 „Чуек, като бухне пяната след 2 часа, ще заклещи дограмата по-здраво от бетон!“
+                    </div>
+                </div>
+
+                <!-- 2. Хасан -->
+                <div class="bg-zinc-900 text-white rounded-3xl border-4 border-red-500 p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-2xl bg-red-600 text-white flex items-center justify-center font-russo text-3xl border-2 border-yellow-300 shadow">
+                                🔨
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-red-400 uppercase">Майстор #2</span>
+                                <h3 class="font-russo text-2xl text-white">ХАСАН</h3>
+                                <p class="text-xs text-gray-400">Експерт неделно къртене (8:00 ч.)</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Специалист по демонтаж без предупреждение. Хасан събужда целия блок в „Лазур“ в неделя сутрин с перфоратор без ауспух. Сваля старата дограма заедно с радиатора и половината мазилка на съседа.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-800 rounded-xl p-3 text-xs text-red-300 font-comic border border-red-500/30">
+                        💬 „Батка, тая стена беше носеща ли? Нищо, ще сложим един по-дебел перваз да държи!“
+                    </div>
+                </div>
+
+                <!-- 3. Васил -->
+                <div class="bg-zinc-900 text-white rounded-3xl border-4 border-emerald-500 p-6 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-zinc-950 flex items-center justify-center font-russo text-3xl border-2 border-white shadow">
+                                📐
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-emerald-400 uppercase">Майстор #3</span>
+                                <h3 class="font-russo text-2xl text-white">ВАСИЛ</h3>
+                                <p class="text-xs text-gray-400">Логистика, крив мастар и ракия</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Отговорник по нивелирането с легендарния си огънат мастар от 1996 г. и преговорите за домашна ракия. Васил качва троен стъклопакет до 8-мия етаж без асансьор, стига да има мезе на масата.
+                        </p>
+                    </div>
+                    <div class="bg-zinc-800 rounded-xl p-3 text-xs text-emerald-300 font-comic border border-emerald-500/30">
+                        💬 „Мехурчето на нивелира си е баш в средата, просто блокът в Меден рудник е наклонен към морето!“
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция с Оферти (Всяка праща в напълно нов прозорец/изглед с Space Invaders) -->
+        <section id="oferti" class="max-w-7xl mx-auto px-4 py-12">
+            <div class="text-center mb-12">
+                <span class="bg-red-600 text-white font-russo px-4 py-1 rounded-full text-xs uppercase">Избери пакет и стартирай мисията</span>
+                <h2 class="font-russo text-3xl sm:text-5xl text-zinc-950 mt-2 mb-3">
+                    ОФЕРТИ ЗА ДОГРАМА И МОНТАЖ
+                </h2>
+                <p class="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto font-medium">
+                    Кликни върху някоя от офертите! Ще те прехвърлим в <strong>отделен пълноекранен боен режим</strong>, където с Драго, Хасан и Васил ще монтирате дограмата срещу настъпващите гларуси, криви стени и съседи!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- ПАКЕТ 1: Бургаски Бриз -->
+                <div class="bg-white rounded-3xl border-4 border-yellow-500 shadow-xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                    <div>
+                        <div class="bg-yellow-400 p-5 text-center border-b-4 border-yellow-500">
+                            <span class="bg-zinc-900 text-yellow-300 text-xs font-bold px-3 py-1 rounded-full uppercase">Икономичен • Бърза стрелба</span>
+                            <h3 class="font-russo text-2xl text-zinc-950 mt-2">Пакет „Бургаски Бриз“</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-center mb-4">
+                                <span class="text-4xl font-russo text-red-600">69.99 лв.</span>
+                                <span class="text-gray-500 text-sm block">/ 3-камерна с леко течение</span>
+                            </div>
+                            <ul class="space-y-3 text-sm sm:text-base text-gray-700 mb-6">
+                                <li><i class="fa-solid fa-wind text-blue-500 mr-2"></i> <strong>Вградена вентилация:</strong> свири при вятър над 5 възела</li>
+                                <li><i class="fa-solid fa-spray-can text-yellow-600 mr-2"></i> Монтаж от Драго с 1 флакон пяна (разреден)</li>
+                                <li><i class="fa-solid fa-feather text-gray-500 mr-2"></i> Безплатна кацалка за бургаски гларуси</li>
+                                <li class="bg-yellow-100 p-2 rounded-xl text-xs font-bold text-zinc-900 border border-yellow-400">
+                                    🎮 Бонус в играта: Свръхбърз пистолет за пяна!
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="launchSpaceInvaders('breeze')" class="w-full master-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-russo py-4 px-4 rounded-2xl text-base sm:text-lg border-2 border-zinc-900 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> ПОРЪЧАЙ И МОНТИРАЙ!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ПАКЕТ 2: Меден Рудник Лукс -->
+                <div class="bg-white rounded-3xl border-4 border-zinc-900 shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                    <div>
+                        <div class="bg-zinc-900 p-5 text-center border-b-4 border-yellow-400 text-white">
+                            <span class="bg-yellow-400 text-zinc-950 text-xs font-bold px-3 py-1 rounded-full uppercase">Хит в Бургас • Троен изстрел</span>
+                            <h3 class="font-russo text-2xl text-yellow-400 mt-2">Пакет „Меден Рудник Лукс“</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-center mb-4">
+                                <span class="text-4xl font-russo text-zinc-900">199.00 лв.</span>
+                                <span class="text-gray-500 text-sm block">/ 5-камерна на пяна и честна дума</span>
+                            </div>
+                            <ul class="space-y-3 text-sm sm:text-base text-gray-700 mb-6">
+                                <li><i class="fa-solid fa-ruler-combined text-blue-600 mr-2"></i> <strong>Нивелиране от Васил</strong> с легендарния крив мастар</li>
+                                <li><i class="fa-solid fa-shield text-emerald-600 mr-2"></i> Издържа на комшийски скандали и градушка</li>
+                                <li><i class="fa-solid fa-screwdriver text-red-500 mr-2"></i> 2 дюбела на прозорец (за красота)</li>
+                                <li class="bg-zinc-100 p-2 rounded-xl text-xs font-bold text-zinc-900 border border-zinc-400">
+                                    🎮 Бонус в играта: Троен залп с дюбели + 4 животи!
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="launchSpaceInvaders('meden')" class="w-full master-btn bg-zinc-900 hover:bg-zinc-800 text-yellow-400 font-russo py-4 px-4 rounded-2xl text-base sm:text-lg border-2 border-yellow-400 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> ПОРЪЧАЙ И МОНТИРАЙ!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ПАКЕТ 3: Царски -->
+                <div class="bg-white rounded-3xl border-4 border-red-600 shadow-xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                    <div>
+                        <div class="bg-red-600 p-5 text-center border-b-4 border-red-800 text-white">
+                            <span class="bg-white text-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase">VIP Батка • Тежка Артилерия</span>
+                            <h3 class="font-russo text-2xl mt-2">Пакет „Царски“</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-center mb-4">
+                                <span class="text-4xl font-russo text-red-600">599.90 лв.</span>
+                                <span class="text-gray-500 text-sm block">/ троен стъклопакет + къртене на носеща стена</span>
+                            </div>
+                            <ul class="space-y-3 text-sm sm:text-base text-gray-700 mb-6">
+                                <li><i class="fa-solid fa-hammer text-red-600 mr-2"></i> <strong>Безплатно къртене от Хасан</strong> в неделя от 8:00 ч.</li>
+                                <li><i class="fa-solid fa-layer-group text-blue-600 mr-2"></i> 7-камерен профил (пълнен с бургаски вестници)</li>
+                                <li><i class="fa-solid fa-wine-bottle text-purple-600 mr-2"></i> Бригадата идва с добро настроение</li>
+                                <li class="bg-red-100 p-2 rounded-xl text-xs font-bold text-red-900 border border-red-400">
+                                    🎮 Бонус в играта: Мега-винтове (пробиват врагове) + 5 животи!
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="launchSpaceInvaders('tsarski')" class="w-full master-btn bg-red-600 hover:bg-red-500 text-white font-russo py-4 px-4 rounded-2xl text-base sm:text-lg border-2 border-zinc-900 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> ПОРЪЧАЙ И МОНТИРАЙ!
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Пародиен Калкулатор за Цена в Бургас -->
+        <section id="kalkulator" class="max-w-5xl mx-auto px-4 py-12">
+            <div class="bg-zinc-900 text-white rounded-3xl p-6 sm:p-10 border-4 border-yellow-400 shadow-2xl">
+                <div class="text-center mb-8">
+                    <span class="bg-yellow-400 text-zinc-950 font-extrabold px-4 py-1 rounded-full text-xs uppercase">Бургаски Изкуствен Интелект</span>
+                    <h2 class="font-russo text-3xl sm:text-4xl text-yellow-400 mt-3">
+                        КАЛКУЛАТОР ЗА ОФЕРТА В БУРГАС
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base mt-2">
+                        Избери квартала и почерпката, за да ти сметнем цената (горе-долу на око).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-bold text-yellow-400 mb-2">Квартал в Бургас:</label>
+                        <select id="calcNeighborhood" class="w-full bg-zinc-800 border-2 border-zinc-600 rounded-xl p-3 text-white font-bold focus:outline-none focus:border-yellow-400">
+                            <option value="mr">ж.к. Меден рудник (Зона А-Г)</option>
+                            <option value="slaveykov">ж.к. Славейков</option>
+                            <option value="lazur">ж.к. Лазур (до Морската)</option>
+                            <option value="izgrev">ж.к. Изгрев</option>
+                            <option value="sarafovo">кв. Сарафово (за баровци)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-yellow-400 mb-2">Кой етаж си (без асансьор)?</label>
+                        <input type="number" id="calcFloor" value="6" min="1" max="19" class="w-full bg-zinc-800 border-2 border-zinc-600 rounded-xl p-3 text-white font-bold focus:outline-none focus:border-yellow-400">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-yellow-400 mb-2">Какво ще черпиш бригадата?</label>
+                        <select id="calcTreat" class="w-full bg-zinc-800 border-2 border-zinc-600 rounded-xl p-3 text-white font-bold focus:outline-none focus:border-yellow-400">
+                            <option value="water">Само чешмяна вода</option>
+                            <option value="beer">Студена бира „Бургаско“</option>
+                            <option value="rakia">Домашна гроздова ракия + салата</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="calculateBurgasPrice()" class="master-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-russo text-xl px-8 py-4 rounded-2xl border-2 border-white">
+                        <i class="fa-solid fa-calculator mr-2"></i> СМЕТНИ ЦЕНАТА, БАТКА!
+                    </button>
+                </div>
+
+                <!-- Резултат от калкулатора -->
+                <div id="calcResult" class="hidden mt-8 bg-zinc-800 border-2 border-dashed border-yellow-400 rounded-2xl p-6 text-center">
+                    <div class="text-xs text-yellow-300 uppercase font-bold mb-1">Присъдата на Драго, Хасан и Васил:</div>
+                    <div id="calcPriceText" class="font-russo text-2xl sm:text-4xl text-yellow-400 mb-2"></div>
+                    <p id="calcCommentText" class="text-sm sm:text-base text-white italic"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция с Доволни Клиенти от Бургас -->
+        <section id="otzivi" class="max-w-7xl mx-auto px-4 py-12">
+            <h2 class="font-russo text-3xl sm:text-4xl text-center text-zinc-950 mb-10">
+                ОТЗИВИ ОТ „ДОВОЛНИ“ БУРГАЗЛИИ
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Ревю 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-gray-300">
+                    <div class="text-yellow-500 text-xl mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        „Чуек, откакто Драго и Васил ми сложиха дограмата в Меден рудник, имам усещането, че спя директно на плажа! Бургаският бриз ми милва косата в хола, а гларусите влизат да си пием кафето заедно. Уникални!“
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400 flex items-center justify-center font-russo text-zinc-950 text-lg">ДМ</div>
+                        <div>
+                            <div class="font-bold text-zinc-950">Динко Моряка</div>
+                            <div class="text-xs text-gray-500">ж.к. Меден рудник, бл. 412</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ревю 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-gray-300">
+                    <div class="text-yellow-500 text-xl mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        „Хасан дойде в неделя в 8:00 сутринта и изкърти старата дограма за 4 минути. Вярно, че събори и стената към банята на съседа, ама пък сега имаме общ простор и си подаваме вестника през дупката!“
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center font-russo text-white text-lg">ЛС</div>
+                        <div>
+                            <div class="font-bold text-zinc-950">Леля Станка</div>
+                            <div class="text-xs text-gray-500">ж.к. Славейков, бл. 55</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ревю 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-lg border-2 border-gray-300">
+                    <div class="text-yellow-500 text-xl mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        „Васил нивелира прозореца с онзи неговия огънат мастар и каза: ‚Батка, перфектен е, само не го отваряй, че ще падне на паркинга‘. Вече трета година не съм проветрявал, ама дограмата си стои! Топ!“
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center font-russo text-yellow-400 text-lg">КБ</div>
+                        <div>
+                            <div class="font-bold text-zinc-950">Кольо Батката</div>
+                            <div class="text-xs text-gray-500">ж.к. Изгрев</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция за Бягащ Бутон за Рекламации -->
+        <section class="max-w-4xl mx-auto px-4 py-12 text-center">
+            <div class="bg-yellow-400 rounded-3xl p-8 border-4 border-zinc-950 shadow-xl relative min-h-[260px] flex flex-col items-center justify-center overflow-hidden" id="runawayContainer">
+                <h3 class="font-russo text-2xl sm:text-3xl text-zinc-950 mb-2">
+                    ИМАШ РЕКЛАМАЦИЯ ИЛИ ДУХА ОТ ПРОЗОРЕЦА?
+                </h3>
+                <p class="text-zinc-900 font-bold mb-6">
+                    Натисни бутона отдолу, за да се свържеш с Драго, Хасан и Васил за гаранционно обслужване:
+                </p>
+                
+                <button id="runawayBtn" onmouseover="moveRunawayButton()" ontouchstart="moveRunawayButton()" onclick="caughtRunawayButton()" class="bg-red-600 text-white font-russo px-6 py-3 rounded-xl shadow-lg border-2 border-white transition-all duration-150 z-10 cursor-pointer">
+                    <i class="fa-solid fa-phone-volume mr-2"></i> ПОДАЙ ЖАЛБА СЕГА!
+                </button>
+
+                <p id="runawayStatus" class="text-xs sm:text-sm font-extrabold text-red-900 mt-16 h-5"></p>
+            </div>
+        </section>
+
+        <!-- Футър -->
+        <footer class="bg-zinc-950 text-gray-300 py-8 px-4 border-t-8 border-yellow-400 text-center text-sm">
+            <div class="max-w-7xl mx-auto">
+                <p class="font-russo text-lg text-yellow-400 mb-2">БАЙ ХУЙ ГЕЯ ДОГРАМА ООД • ГР. БУРГАС</p>
+                <p class="mb-2">Екип: Драго (Пяната), Хасан (Къртача) и Васил (Кривия Мастар).</p>
+                <p class="text-xs text-gray-500">База: Някъде между „Меден рудник“ и „Комлука“ (търси белия бус без задно стъкло).</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ОТДЕЛЕН ПЪЛНОЕКРАНЕН ПРОЗОРЕЦ ЗА АРКАДНАТА ИГРА (SPACE INVADERS) -->
+    <!-- ===================================================================== -->
+    <div id="arcadeScreen" class="hidden fixed inset-0 z-50 flex flex-col justify-between text-white overflow-hidden">
+        
+        <!-- Горна лента на игровия прозорец -->
+        <div class="bg-zinc-900/95 border-b-4 border-yellow-400 px-3 py-2 sm:px-6 sm:py-3 flex flex-wrap justify-between items-center gap-2 shadow-2xl z-10">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="exitArcadeToSite()" class="bg-red-600 hover:bg-red-500 text-white font-russo px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm border-2 border-white shadow flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Върни се в сайта на</span> Бай Хуй Гея Дограма ООД
+                </button>
+                <div class="hidden md:block">
+                    <span class="text-xs text-gray-400 block">ИЗБРАН ПАКЕТ:</span>
+                    <span id="hudPackageName" class="font-russo text-yellow-400 text-sm">Пакет „Бургаски Бриз“</span>
+                </div>
+            </div>
+
+            <!-- HUD Статистика -->
+            <div class="flex items-center gap-4 sm:gap-8 font-russo text-sm sm:text-lg">
+                <div>
+                    <span class="text-gray-400 text-xs block">ВЪЛНА</span>
+                    <span id="hudWave" class="text-cyan-400">1</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 text-xs block">ТОЧКИ</span>
+                    <span id="hudScore" class="text-yellow-400">0</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 text-xs block">ЖИВОТИ</span>
+                    <span id="hudLives" class="text-red-500">❤️❤️❤️</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Лента с живи реплики от Драго, Хасан и Васил -->
+        <div class="bg-yellow-400 text-zinc-950 px-4 py-1.5 text-center font-comic font-bold text-xs sm:text-base border-b-2 border-zinc-900 shadow z-10 truncate">
+            <span id="arcadeLiveQuote">👷‍♂️ Драго: „Айде, момчета! Дръжте буса, че гларусите и кривите стени нападат!“</span>
+        </div>
+
+        <!-- Контейнер за Canvas платното на играта -->
+        <div id="canvasContainer" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
+            <canvas id="invadersCanvas" class="w-full h-full"></canvas>
+
+            <!-- Екран за Game Over / Победа (Overlay върху платното) -->
+            <div id="gameOverOverlay" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+                <div id="gameOverEmoji" class="text-6xl mb-3">💥</div>
+                <h2 id="gameOverTitle" class="font-russo text-3xl sm:text-5xl text-yellow-400 mb-3">
+                    МОНТАЖЪТ ПРИКЛЮЧИ!
+                </h2>
+                <p id="gameOverSubtitle" class="text-base sm:text-xl text-gray-200 max-w-lg mb-2 font-comic">
+                    Хасан изкърти и тавана, а гларусите отнесоха пяната!
+                </p>
+                <div class="bg-zinc-900 border-2 border-yellow-400 rounded-2xl px-6 py-3 mb-6">
+                    <span class="text-xs text-gray-400 uppercase block">Краен Резултат на Бригадата:</span>
+                    <span id="finalScoreText" class="font-russo text-3xl text-yellow-300">0 точки</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="restartSpaceInvaders()" class="master-btn bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-russo text-base sm:text-lg px-6 py-3.5 rounded-2xl border-2 border-white">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Играй пак
+                    </button>
+                    <button onclick="exitArcadeToSite()" class="master-btn bg-red-600 hover:bg-red-500 text-white font-russo text-base sm:text-lg px-6 py-3.5 rounded-2xl border-2 border-white">
+                        <i class="fa-solid fa-house mr-2"></i> Върни се в сайта на Бай Хуй Гея Дограма ООД
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобилни и десктоп контроли в долната част извън игралното поле -->
+        <div class="bg-zinc-900 border-t-4 border-yellow-400 p-3 flex items-center justify-between gap-3 z-10">
+            <div class="hidden md:block text-xs text-gray-400 font-bold">
+                Управление: <span class="text-yellow-400">[A / D]</span> или <span class="text-yellow-400">[⬅️ / ➡️]</span> за движение • <span class="text-yellow-400">[SPACE]</span> за стрелба с пяна и дюбели
+            </div>
+
+            <!-- Тъч бутони за мобилни устройства (и клик с мишка) -->
+            <div class="flex w-full md:w-auto justify-between md:justify-end gap-3">
+                <div class="flex gap-2">
+                    <button id="btnLeft" class="bg-zinc-800 active:bg-yellow-400 active:text-zinc-950 text-white font-russo px-6 py-3 rounded-2xl border-2 border-yellow-400 text-xl select-none">
+                        ⬅️
+                    </button>
+                    <button id="btnRight" class="bg-zinc-800 active:bg-yellow-400 active:text-zinc-950 text-white font-russo px-6 py-3 rounded-2xl border-2 border-yellow-400 text-xl select-none">
+                        ➡️
+                    </button>
+                </div>
+                <button id="btnFire" class="bg-red-600 active:bg-yellow-400 active:text-zinc-950 text-white font-russo px-6 py-3 rounded-2xl border-2 border-white text-base sm:text-lg shadow-lg select-none flex items-center gap-2">
+                    🔥 ПРЪСКАЙ ПЯНА!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ЛОГИКА: САЙТ + ПЪЛНОЕКРАННА SPACE INVADERS ИГРА -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. АУДИО СИНТЕЗАТОР (Web Audio API) БЕЗ ВЪНШНИ ЛИНКОВЕ
+        // =====================================================================
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function playArcadeSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'shoot') {
+                // Звук на изстрел с флакон пяна / дюбел
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.12);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'explosion') {
+                // Взрив на крива стена / гларус
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(35, now + 0.22);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            } else if (type === 'hit') {
+                // Удар по враг или загуба на живот
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(70, now + 0.28);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.28);
+                osc.start(now);
+                osc.stop(now + 0.28);
+            } else if (type === 'wave') {
+                // Нова вълна / победа
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, now);
+                osc.frequency.setValueAtTime(554, now + 0.1);
+                osc.frequency.setValueAtTime(659, now + 0.2);
+                osc.frequency.setValueAtTime(880, now + 0.3);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            }
+        }
+
+        // =====================================================================
+        // 2. ФУНКЦИИ НА ОСНОВНИЯ САЙТ (КАЛКУЛАТОР И БЯГАЩ БУТОН)
+        // =====================================================================
+        function calculateBurgasPrice() {
+            const hood = document.getElementById('calcNeighborhood').value;
+            const floor = parseInt(document.getElementById('calcFloor').value) || 1;
+            const treat = document.getElementById('calcTreat').value;
+
+            const resultBox = document.getElementById('calcResult');
+            const priceText = document.getElementById('calcPriceText');
+            const commentText = document.getElementById('calcCommentText');
+
+            resultBox.classList.remove('hidden');
+
+            let basePrice = floor * 45 + 150;
+            if (hood === 'sarafovo') basePrice += 400;
+            if (hood === 'lazur') basePrice += 250;
+
+            if (treat === 'rakia') {
+                priceText.innerText = "99.99 лв. + Безплатна пяна от Драго!";
+                commentText.innerText = "„За домашна ракия и салата Васил ще качи стъклопакета на гръб до последния етаж, а Хасан ще изкърти и на съседа терасата бонус!“";
+            } else if (treat === 'beer') {
+                priceText.innerText = `${basePrice} лв. (и две кебапчета)`;
+                commentText.innerText = "„Студеното ‚Бургаско‘ оправя нивелира! Идваме утре... или вдругиден, ако не завали.“";
+            } else {
+                priceText.innerText = `${basePrice * 2 + 300} лв. (Без ДДС и без дръжки)`;
+                commentText.innerText = "„Чуек, на чешмяна вода в Бургас никой не бачка! Много е висок тоя етаж, трябват ни алпинисти!“";
+            }
+        }
+
+        let runawayAttempts = 0;
+        const runawayTaunts = [
+            "Опа! Драго отиде за цигари!",
+            "Хасан кърти в Меден рудник, не чува телефона!",
+            "Васил изпусна мастара в морето!",
+            "Бургаският вятър отнесе гаранционната карта!",
+            "По-бързо, батка! Почти ни хвана!",
+            "Системата за жалби е в обедна почивка до догодина!"
+        ];
+
+        function moveRunawayButton() {
+            const btn = document.getElementById('runawayBtn');
+            const container = document.getElementById('runawayContainer');
+            const status = document.getElementById('runawayStatus');
+
+            const maxX = container.clientWidth - btn.offsetWidth - 20;
+            const maxY = container.clientHeight - btn.offsetHeight - 20;
+
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            btn.style.position = 'absolute';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+
+            status.innerText = runawayTaunts[runawayAttempts % runawayTaunts.length];
+            runawayAttempts++;
+        }
+
+        function caughtRunawayButton() {
+            const status = document.getElementById('runawayStatus');
+            status.innerText = "ГРЕШКА 404: Бай Хуй Гея Дограма ООД не приема рекламации при вятър над 2 м/с!";
+            playArcadeSound('hit');
+        }
+
+        // =====================================================================
+        // 3. ПЪЛНОЕКРАННА SPACE INVADERS ИГРА (БАЙ ХУЙ ГЕЯ ДОГРАМА ООД)
+        // =====================================================================
+        const mainWebsite = document.getElementById('mainWebsite');
+        const arcadeScreen = document.getElementById('arcadeScreen');
+        const canvas = document.getElementById('invadersCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentPackageKey = 'breeze';
+        let gameLoopId = null;
+        let isGameRunning = false;
+
+        // Конфигурация според избрания пакет от сайта
+        const packageConfigs = {
+            breeze: {
+                name: 'Пакет „Бургаски Бриз“ (Бърза пяна)',
+                lives: 3,
+                fireCooldown: 180,
+                weaponType: 'rapid',
+                scoreMult: 1
+            },
+            meden: {
+                name: 'Пакет „Меден Рудник Лукс“ (Троен залп)',
+                lives: 4,
+                fireCooldown: 340,
+                weaponType: 'triple',
+                scoreMult: 1.5
+            },
+            tsarski: {
+                name: 'Пакет „Царски“ (Пробивни мега-винтове)',
+                lives: 5,
+                fireCooldown: 280,
+                weaponType: 'piercing',
+                scoreMult: 2
+            }
+        };
+
+        // Забавни реплики по време на битката
+        const battleQuotes = [
+            "👷‍♂️ Драго: „Пръскай пяната, батка! Не я жали, клиентът плаща!“",
+            "🔨 Хасан: „Къртим всичко! Неделя сутрин е, да става шоу в Славейков!“",
+            "📐 Васил: „Пазете се от гларусите, крадат дюбелите от тавана на буса!“",
+            "👷‍♂️ Драго: „Тоя крив прозорец ще го оправим с два флакона и честна дума!“",
+            "🔨 Хасан: „Съседът от 3-тия етаж пак вика полиция, стреляй по-бързо!“",
+            "📐 Васил: „Дръжте линията, момчета! Бургаският вятър няма да ни уплаши!“"
+        ];
+
+        // Състояние на играта
+        let gameState = {
+            score: 0,
+            wave: 1,
+            lives: 3,
+            lastFireTime: 0,
+            player: { x: 0, y: 0, w: 96, h: 42, speed: 7 },
+            bullets: [],
+            enemyBullets: [],
+            enemies: [],
+            particles: [],
+            enemyDir: 1,
+            enemySpeed: 1.2,
+            keys: { left: false, right: false, fire: false }
+        };
+
+        // Стартиране на играта в напълно отделен прозорец/екран
+        function launchSpaceInvaders(pkgKey) {
+            currentPackageKey = pkgKey || 'breeze';
+            const cfg = packageConfigs[currentPackageKey];
+
+            // Скриваме основния сайт и показваме пълноекранната аркада
+            mainWebsite.classList.add('hidden');
+            arcadeScreen.classList.remove('hidden');
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            document.getElementById('hudPackageName').innerText = cfg.name;
+
+            resizeArcadeCanvas();
+            initNewGame(cfg);
+        }
+
+        // Връщане обратно към основния уеб сайт
+        function exitArcadeToSite() {
+            isGameRunning = false;
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+            arcadeScreen.classList.add('hidden');
+            mainWebsite.classList.remove('hidden');
+        }
+
+        function restartSpaceInvaders() {
+            const cfg = packageConfigs[currentPackageKey];
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            initNewGame(cfg);
+        }
+
+        function resizeArcadeCanvas() {
+            const container = document.getElementById('canvasContainer');
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            if (gameState.player) {
+                gameState.player.y = canvas.height - 58;
+                gameState.player.x = Math.min(canvas.width - gameState.player.w, Math.max(0, gameState.player.x));
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (!arcadeScreen.classList.contains('hidden')) {
+                resizeArcadeCanvas();
+            }
+        });
+
+        function initNewGame(cfg) {
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+
+            gameState.score = 0;
+            gameState.wave = 1;
+            gameState.lives = cfg.lives;
+            gameState.bullets = [];
+            gameState.enemyBullets = [];
+            gameState.particles = [];
+            gameState.player.w = Math.min(110, Math.max(76, canvas.width * 0.14));
+            gameState.player.h = 44;
+            gameState.player.x = canvas.width / 2 - gameState.player.w / 2;
+            gameState.player.y = canvas.height - 58;
+
+            updateArcadeHud();
+            spawnEnemyWave(1);
+
+            isGameRunning = true;
+            lastQuoteTime = Date.now();
+            gameLoopId = requestAnimationFrame(arcadeLoop);
+        }
+
+        // Създаване на редиците с врагове (Space Invaders стил)
+        function spawnEnemyWave(waveNum) {
+            gameState.enemies = [];
+            const cols = Math.min(8, Math.max(5, Math.floor(canvas.width / 85)));
+            const rows = Math.min(5, 3 + Math.floor(waveNum / 2));
+            const enemyW = Math.min(54, Math.floor((canvas.width - 60) / cols) - 12);
+            const enemyH = 38;
+            const startX = (canvas.width - (cols * (enemyW + 12) - 12)) / 2;
+
+            // Типове бургаски строителни врагове
+            const enemyTypes = [
+                { id: 'seagull', label: 'ГЛАРУС', emoji: '🕊️', hp: 1, points: 30, color: '#f8fafc' },
+                { id: 'window', label: 'КРИВ ДЖАМ', emoji: '🪟', hp: 1, points: 20, color: '#38bdf8' },
+                { id: 'wall', label: 'КРИВА СТЕНА', emoji: '🧱', hp: 2, points: 40, color: '#ef4444' },
+                { id: 'neighbor', label: 'СЪСЕД', emoji: '🤬', hp: 2, points: 50, color: '#f97316' },
+                { id: 'inspector', label: 'ИНСПЕКТОР', emoji: '🕵️', hp: 3, points: 80, color: '#a855f7' }
+            ];
+
+            for (let r = 0; r < rows; r++) {
+                const typeObj = enemyTypes[r % enemyTypes.length];
+                for (let c = 0; c < cols; c++) {
+                    gameState.enemies.push({
+                        x: startX + c * (enemyW + 12),
+                        y: 35 + r * (enemyH + 14),
+                        w: enemyW,
+                        h: enemyH,
+                        type: typeObj.id,
+                        emoji: typeObj.emoji,
+                        label: typeObj.label,
+                        hp: typeObj.hp + Math.floor((waveNum - 1) / 3),
+                        maxHp: typeObj.hp + Math.floor((waveNum - 1) / 3),
+                        points: typeObj.points,
+                        color: typeObj.color
+                    });
+                }
+            }
+
+            gameState.enemyDir = 1;
+            gameState.enemySpeed = 1.0 + waveNum * 0.35;
+        }
+
+        function updateArcadeHud() {
+            document.getElementById('hudWave').innerText = gameState.wave;
+            document.getElementById('hudScore').innerText = Math.floor(gameState.score);
+            document.getElementById('hudLives').innerText = '❤️'.repeat(Math.max(0, gameState.lives));
+        }
+
+        function firePlayerWeapon() {
+            const now = Date.now();
+            const cfg = packageConfigs[currentPackageKey];
+            if (now - gameState.lastFireTime < cfg.fireCooldown) return;
+            gameState.lastFireTime = now;
+
+            playArcadeSound('shoot');
+            const centerX = gameState.player.x + gameState.player.w / 2;
+            const topY = gameState.player.y - 8;
+
+            if (cfg.weaponType === 'triple') {
+                // Троен залп от дюбели
+                [-18, 0, 18].forEach(offset => {
+                    gameState.bullets.push({
+                        x: centerX + offset - 3,
+                        y: topY,
+                        w: 6,
+                        h: 16,
+                        vx: offset * 0.08,
+                        vy: -9,
+                        color: '#38bdf8',
+                        piercing: false,
+                        label: 'ДЮБЕЛ'
+                    });
+                });
+            } else if (cfg.weaponType === 'piercing') {
+                // Мега-винт, който пробива няколко врага
+                gameState.bullets.push({
+                    x: centerX - 5,
+                    y: topY,
+                    w: 10,
+                    h: 22,
+                    vx: 0,
+                    vy: -11,
+                    color: '#facc15',
+                    piercing: true,
+                    label: 'ВИНТ'
+                });
+            } else {
+                // Свръхбърза монтажна пяна
+                gameState.bullets.push({
+                    x: centerX - 5,
+                    y: topY,
+                    w: 10,
+                    h: 16,
+                    vx: 0,
+                    vy: -10,
+                    color: '#fef08a',
+                    piercing: false,
+                    label: 'ПЯНА'
+                });
+            }
+        }
+
+        function createExplosionParticles(x, y, color) {
+            for (let i = 0; i < 12; i++) {
+                gameState.particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 7,
+                    vy: (Math.random() - 0.5) * 7,
+                    life: 25 + Math.random() * 15,
+                    color: color,
+                    size: 3 + Math.random() * 4
+                });
+            }
+        }
+
+        let lastQuoteTime = 0;
+
+        function arcadeLoop() {
+            if (!isGameRunning) return;
+
+            const cfg = packageConfigs[currentPackageKey];
+
+            // Смяна на забавната реплика на всеки 6 секунди
+            if (Date.now() - lastQuoteTime > 6000) {
+                lastQuoteTime = Date.now();
+                const quote = battleQuotes[Math.floor(Math.random() * battleQuotes.length)];
+                document.getElementById('arcadeLiveQuote').innerText = quote;
+            }
+
+            // 1. Движение на буса на Драго, Хасан и Васил
+            if (gameState.keys.left) {
+                gameState.player.x -= gameState.player.speed;
+            }
+            if (gameState.keys.right) {
+                gameState.player.x += gameState.player.speed;
+            }
+            gameState.player.x = Math.max(8, Math.min(canvas.width - gameState.player.w - 8, gameState.player.x));
+
+            if (gameState.keys.fire) {
+                firePlayerWeapon();
+            }
+
+            // 2. Обновяване на снарядите на играча
+            for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+                const b = gameState.bullets[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.y + b.h < 0) {
+                    gameState.bullets.splice(i, 1);
+                }
+            }
+
+            // 3. Движение на редиците врагове (Space Invaders логика)
+            let hitEdge = false;
+            gameState.enemies.forEach(e => {
+                e.x += gameState.enemyDir * gameState.enemySpeed;
+                if (e.x <= 10 || e.x + e.w >= canvas.width - 10) {
+                    hitEdge = true;
+                }
+            });
+
+            if (hitEdge) {
+                gameState.enemyDir *= -1;
+                gameState.enemies.forEach(e => {
+                    e.y += 18; // Слизат надолу при удар в стената
+                });
+            }
+
+            // Случайна стрелба от враговете (гларуси хвърлят „подаръци“, съседи хвърлят тухли)
+            if (gameState.enemies.length > 0 && Math.random() < 0.02 + gameState.wave * 0.005) {
+                const shooter = gameState.enemies[Math.floor(Math.random() * gameState.enemies.length)];
+                gameState.enemyBullets.push({
+                    x: shooter.x + shooter.w / 2 - 4,
+                    y: shooter.y + shooter.h,
+                    w: 8,
+                    h: 14,
+                    vy: 3.5 + gameState.wave * 0.4,
+                    color: shooter.type === 'seagull' ? '#ffffff' : '#ef4444'
+                });
+            }
+
+            // 4. Обновяване на вражеските снаряди
+            for (let i = gameState.enemyBullets.length - 1; i >= 0; i--) {
+                const eb = gameState.enemyBullets[i];
+                eb.y += eb.vy;
+
+                // Проверка за удар в буса на бригадата
+                if (
+                    eb.x < gameState.player.x + gameState.player.w &&
+                    eb.x + eb.w > gameState.player.x &&
+                    eb.y < gameState.player.y + gameState.player.h &&
+                    eb.y + eb.h > gameState.player.y
+                ) {
+                    gameState.enemyBullets.splice(i, 1);
+                    gameState.lives--;
+                    playArcadeSound('hit');
+                    createExplosionParticles(gameState.player.x + gameState.player.w / 2, gameState.player.y, '#ef4444');
+                    updateArcadeHud();
+
+                    if (gameState.lives <= 0) {
+                        triggerGameOver(false);
+                        return;
+                    }
+                    continue;
+                }
+
+                if (eb.y > canvas.height) {
+                    gameState.enemyBullets.splice(i, 1);
+                }
+            }
+
+            // 5. Проверка за сблъсък между снаряди на играча и врагове
+            for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+                const b = gameState.bullets[i];
+                let bulletConsumed = false;
+
+                for (let j = gameState.enemies.length - 1; j >= 0; j--) {
+                    const e = gameState.enemies[j];
+                    if (
+                        b.x < e.x + e.w &&
+                        b.x + b.w > e.x &&
+                        b.y < e.y + e.h &&
+                        b.y + b.h > e.y
+                    ) {
+                        e.hp--;
+                        if (!b.piercing) {
+                            bulletConsumed = true;
+                        }
+
+                        if (e.hp <= 0) {
+                            gameState.score += e.points * cfg.scoreMult;
+                            playArcadeSound('explosion');
+                            createExplosionParticles(e.x + e.w / 2, e.y + e.h / 2, e.color);
+                            gameState.enemies.splice(j, 1);
+                            updateArcadeHud();
+                        } else {
+                            playArcadeSound('hit');
+                        }
+                        break;
+                    }
+                }
+
+                if (bulletConsumed) {
+                    gameState.bullets.splice(i, 1);
+                }
+            }
+
+            // Проверка дали враговете са стигнали до земята (буса)
+            for (let e of gameState.enemies) {
+                if (e.y + e.h >= gameState.player.y) {
+                    triggerGameOver(false);
+                    return;
+                }
+            }
+
+            // Ако всички врагове от вълната са унищожени -> нова вълна!
+            if (gameState.enemies.length === 0) {
+                gameState.wave++;
+                playArcadeSound('wave');
+                updateArcadeHud();
+                document.getElementById('arcadeLiveQuote').innerText = `🎉 ВЪЛНА ${gameState.wave}! Хасан изкърти блока, идват още гларуси и инспектори!`;
+                spawnEnemyWave(gameState.wave);
+            }
+
+            // 6. Обновяване на частиците
+            for (let i = gameState.particles.length - 1; i >= 0; i--) {
+                const p = gameState.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                if (p.life <= 0) gameState.particles.splice(i, 1);
+            }
+
+            // 7. РИСУВАНЕ НА СЦЕНАТА
+            drawArcadeScene();
+
+            gameLoopId = requestAnimationFrame(arcadeLoop);
+        }
+
+        function drawArcadeScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Звездно бургаско небе (мрежа на заден план)
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.06)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 50) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+
+            // Рисуване на враговете
+            gameState.enemies.forEach(e => {
+                // Рамка на врага
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+                ctx.strokeStyle = e.color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(e.x, e.y, e.w, e.h, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                // Емоджи иконата на врага
+                ctx.font = `${Math.min(22, e.h - 12)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(e.emoji, e.x + e.w / 2, e.y + e.h / 2 - 2);
+
+                // Малка лента за кръв ако врагът има повече от 1 HP
+                if (e.maxHp > 1) {
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(e.x + 6, e.y + e.h - 5, (e.w - 12) * (e.hp / e.maxHp), 3);
+                }
+            });
+
+            // Рисуване на снарядите на играча (пяна / дюбели / винтове)
+            gameState.bullets.forEach(b => {
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.roundRect(b.x, b.y, b.w, b.h, 4);
+                ctx.fill();
+            });
+
+            // Рисуване на вражеските снаряди
+            gameState.enemyBullets.forEach(eb => {
+                ctx.fillStyle = eb.color;
+                ctx.beginPath();
+                ctx.arc(eb.x + eb.w / 2, eb.y + eb.h / 2, eb.w / 2 + 1, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Рисуване на платформата на бригадата (Бусът на Драго, Хасан и Васил)
+            const p = gameState.player;
+            // Оръдие / Пистолет за пяна отгоре
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(p.x + p.w / 2 - 6, p.y - 10, 12, 12);
+
+            // Корпус на буса
+            ctx.fillStyle = '#facc15';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(p.x, p.y, p.w, p.h - 8, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            // Надпис върху буса
+            ctx.fillStyle = '#09090b';
+            ctx.font = 'bold 10px Russo One, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ДРАГО•ХАСАН•ВАСИЛ', p.x + p.w / 2, p.y + 15);
+            ctx.font = 'bold 9px sans-serif';
+            ctx.fillText('А 1998 БГ', p.x + p.w / 2, p.y + 27);
+
+            // Гуми на буса
+            ctx.fillStyle = '#18181b';
+            ctx.beginPath();
+            ctx.arc(p.x + 18, p.y + p.h - 6, 7, 0, Math.PI * 2);
+            ctx.arc(p.x + p.w - 18, p.y + p.h - 6, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Рисуване на частиците при експлозия
+            gameState.particles.forEach(pt => {
+                ctx.fillStyle = pt.color;
+                ctx.globalAlpha = Math.max(0, pt.life / 35);
+                ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+                ctx.globalAlpha = 1;
+            });
+        }
+
+        function triggerGameOver() {
+            isGameRunning = false;
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+            playArcadeSound('hit');
+
+            const overlay = document.getElementById('gameOverOverlay');
+            overlay.classList.remove('hidden');
+
+            document.getElementById('finalScoreText').innerText = `${Math.floor(gameState.score)} точки (Вълна ${gameState.wave})`;
+
+            if (gameState.score >= 500) {
+                document.getElementById('gameOverEmoji').innerText = '🏆';
+                document.getElementById('gameOverTitle').innerText = 'ЛЕГЕНДА НА БУРГАС!';
+                document.getElementById('gameOverSubtitle').innerText = 'Драго, Хасан и Васил те приемат в бригадата! Пяната стигна за целия блок в Меден рудник!';
+            } else {
+                document.getElementById('gameOverEmoji').innerText = '💥';
+                document.getElementById('gameOverTitle').innerText = 'ДОГРАМАТА ПАДНА!';
+                document.getElementById('gameOverSubtitle').innerText = 'Гларусите и кривите стени надделяха, а флаконът с пяна свърши! Пробвай пак, батка!';
+            }
+        }
+
+        // =====================================================================
+        // 4. КЛАВИАТУРНИ И ТЪЧ КОНТРОЛИ ЗА ИГРАТА
+        // =====================================================================
+        window.addEventListener('keydown', (e) => {
+            if (!isGameRunning) return;
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') gameState.keys.left = true;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') gameState.keys.right = true;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                gameState.keys.fire = true;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') gameState.keys.left = false;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') gameState.keys.right = false;
+            if (e.code === 'Space') gameState.keys.fire = false;
+        });
+
+        // Мобилни / екранни бутони за управление
+        const btnLeft = document.getElementById('btnLeft');
+        const btnRight = document.getElementById('btnRight');
+        const btnFire = document.getElementById('btnFire');
+
+        function bindControlButton(btn, keyName) {
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                gameState.keys[keyName] = true;
+            });
+            btn.addEventListener('pointerup', (e) => {
+                e.preventDefault();
+                gameState.keys[keyName] = false;
+            });
+            btn.addEventListener('pointerleave', () => {
+                gameState.keys[keyName] = false;
+            });
+        }
+
+        bindControlButton(btnLeft, 'left');
+        bindControlButton(btnRight, 'right');
+        bindControlButton(btnFire, 'fire');
+
+        // Допълнително управление с плъзгане директно по платното на телефон
+        canvas.addEventListener('touchmove', (e) => {
+            if (!isGameRunning) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const touchX = e.touches[0].clientX - rect.left;
+            gameState.player.x = Math.max(8, Math.min(canvas.width - gameState.player.w - 8, touchX - gameState.player.w / 2));
+            firePlayerWeapon();
+        }, { passive: false });
+    </script>
+</body>
+</html>
